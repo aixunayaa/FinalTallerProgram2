@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 const Habitacion = require('../models/habitacion');
 
-// Repositorio MongoDB (DB_PROVIDER=mongo). Devuelve objetos planos { id, nombre, plazasDisponibles, fechaAlta }.
 const toPlain = (doc) => (doc ? doc.toJSON() : null);
 
 const findAll = async () => {

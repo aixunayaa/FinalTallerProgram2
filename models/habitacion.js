@@ -1,13 +1,10 @@
 const mongoose = require('mongoose');
 
-// Modelo de Habitación (utilizado por el repositorio de MongoDB).
-// Las reglas de negocio se validan en services/habitacionService.js
-// para que apliquen igual con cualquier proveedor de persistencia.
 const habitacionSchema = new mongoose.Schema(
   {
     nombre: { type: String, required: true, trim: true },
     plazasDisponibles: { type: Number, required: true, min: 0 },
-    fechaAlta: { type: String, required: true }, // ISO8601 (YYYY-MM-DD)
+    fechaAlta: { type: String, required: true },
   },
   {
     versionKey: false,

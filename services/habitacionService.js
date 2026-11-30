@@ -1,14 +1,12 @@
 const repository = require('../repository');
 const HttpError = require('../utils/HttpError');
 
-// Fecha actual (hora local) en formato YYYY-MM-DD
 const today = () => {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
-// Acepta fechas ISO8601: YYYY-MM-DD o YYYY-MM-DDTHH:mm(:ss(.sss))(Z|±HH:mm)
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/;
 
 const validarFechaAlta = (fechaAlta) => {
@@ -76,7 +74,6 @@ const actualizar = async (id, body) => {
 
   if (plazasDisponibles !== undefined) {
     validarPlazas(plazasDisponibles);
-    // Regla de negocio: solo puede quedar igual o incrementarse exactamente en 1
     const valorActual = actual.plazasDisponibles;
     if (plazasDisponibles !== valorActual && plazasDisponibles !== valorActual + 1) {
       throw new HttpError(

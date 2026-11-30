@@ -28,7 +28,6 @@ const obtenerPokemon = async (id) => {
   };
 };
 
-// Consulta secuencialmente los Pokémon del 1 al 15 (uno después del otro, con await).
 const obtenerPokemons = async () => {
   const pokemons = [];
   for (let id = DESDE; id <= HASTA; id++) {
@@ -47,7 +46,6 @@ const aCsv = (registros) => {
   return [COLUMNAS.join(','), ...filas].join('\n') + '\n';
 };
 
-// Genera el CSV, lo guarda en database/pokemon_15.csv y lo devuelve como texto.
 const generarCsv = async () => {
   const pokemons = await obtenerPokemons();
   const csv = aCsv(pokemons);

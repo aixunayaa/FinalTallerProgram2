@@ -2,7 +2,6 @@ const fs = require('fs/promises');
 const path = require('path');
 const { randomUUID } = require('crypto');
 
-// Repositorio sobre archivo local (DB_PROVIDER=json).
 const DB_PATH = path.join(__dirname, '..', 'database', 'database.json');
 
 const readDb = async () => {
@@ -16,7 +15,6 @@ const readDb = async () => {
   }
 };
 
-// Las escrituras se encolan para evitar que dos requests simultáneas pisen el archivo.
 let writeQueue = Promise.resolve();
 const withLock = (fn) => {
   const result = writeQueue.then(fn);

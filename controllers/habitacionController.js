@@ -1,6 +1,5 @@
 const habitacionService = require('../services/habitacionService');
 
-// Express 4 no captura errores de funciones async: se reenvían a next() para el errorHandler.
 const listar = async (req, res, next) => {
   try {
     res.status(200).json(await habitacionService.listar());

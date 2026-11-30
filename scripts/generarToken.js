@@ -1,5 +1,3 @@
-// Genera un JWT de prueba firmado con JWT_SECRET (válido por 1 hora).
-// Uso: npm run token
 const jwt = require('jsonwebtoken');
 const { JWT_SECRET } = require('../config');
 

@@ -2,9 +2,6 @@ const jwt = require('jsonwebtoken');
 const { JWT_SECRET } = require('../config');
 const HttpError = require('../utils/HttpError');
 
-// Middleware reutilizable de autenticación JWT.
-// Se aplica solo en las rutas que lo necesiten: router.put('/:id', authMiddleware, ...)
-// Espera el header: Authorization: Bearer <token>
 const authMiddleware = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
